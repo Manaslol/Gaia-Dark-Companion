@@ -1,0 +1,5 @@
+column_name,datatype,unit,ucd,description
+related_sources,long,,meta.id.assoc,Identifiers of related sources
+number_of_pairs,int,,meta.number,Number of pairs
+source_id,long,,meta.id;meta.main,Source Identifier
+solution_id,long,,meta.version,Solution identifier

@@ -1,0 +1,115 @@
+column_name,datatype,unit,ucd,description
+gof,float,,stat.fit.goodness,goodness of fit in the Hipparcos sense
+mass_function,float,solMass,phys.mass,The spectroscopic mass function of the SB1 solution
+original_solution_types,char,,meta.record,Original types of the solutions before combination
+correlations,float,,stat.correlation,Vector form of the upper triangle of the correlation matrix (column-major ordered)
+highest_peaks_ratio,float,,time.period;arith.ratio,The ratio of two highest significant peaks in the peridogram
+n_significant_periods,int,,meta.number,The number of significant peaks in the peridogram
+solution_type,char,,meta.note,NSS model adopted
+subtype,char,,meta.note,NSS model sub-type
+pmdec,double,mas.yr**-1,pos.pm;pos.eq.dec,Proper motion in declination direction
+ra_error,float,mas,stat.error;pos.eq.ra,Standard error of right ascension
+dec_error,float,mas,stat.error;pos.eq.dec,Standard error of declination
+pmdec_error,float,mas.yr**-1,stat.error;pos.pm;pos.eq.dec,Standard error of proper motion in declination direction
+pmra,double,mas.yr**-1,pos.pm;pos.eq.ra,Proper motion in right ascension direction
+pmra_error,float,mas.yr**-1,stat.error;pos.pm;pos.eq.ra,Standard error of proper motion in right ascension direction
+rv_used_in_astrometry,float,km.s**-1,spect.dopplerVeloc.opt;em.opt.I,Assumed radial velocity of the source used in the astrometric solution
+dec,double,deg,pos.eq.dec;meta.main,Declination
+ra,double,deg,pos.eq.ra;meta.main,Right ascension
+velocity_scan_angle_cosine2_error,float,km.s**-1,stat.fit.param,Standard error of fitted cosine value of the RV double scan angle model
+rv_n_good_obs_primary,int,,meta.number,Total number of radial velocities actually used for the primary
+solution_id,long,,meta.version,Solution Identifier
+arg_periastron_error,float,deg,stat.error;src.orbital.periastron,Standard error of Argument of periastron
+astrometric_n_obs_al,int,,meta.number,Total astrometric CCD observations in AL considered
+eclipse_time_secondary,double,d,time.crossing,Time of mid-eclipse of the secondary by the primary
+astrometric_n_good_obs_al,int,,meta.number,Total astrometric CCD observations in AL actually used
+fill_factor_primary_error,float,,stat.error,Standard error of Fill factor of primary
+inclination_error,float,deg,stat.error;src.orbital.inclination,Standard error of Orbital inclination
+efficiency,float,,stat.fit.param,Efficiency of the solution
+temperature_primary_error,float,K,stat.error;phys.temperature.effective,Standard error of effective temperature of primary
+phot_g_n_good_obs,int,,meta.number,Total number of G photometry measurements actually used
+eclipse_time_primary,double,d,time.crossing,Time of mid-eclipse of the primary by the secondary
+velocity_scan_angle_cosine1_error,float,km.s**-1,stat.fit.param,Standard error of fitted cosine value of the RV scan angle model
+flux_factor_cms_vim,double,,phot.flux;arith.ratio,Fcms / Fg flux factor
+bp_rank,float,,stat.fit.param,Rank of the BP-band solution
+bic,float,,stat.param,Bayesian Information Criterion
+semi_amplitude_primary_error,float,km.s**-1,stat.error;spect.dopplerVeloc.opt,Standard error of semi-amplitude of the primary
+astrometric_jitter,float,mas,stat.fit.param,Astrometric jitter term
+inclination,double,deg,src.orbital.inclination,Orbital inclination
+esinw,double,,src.orbital.eccentricity,Eccentricity times the sinus of the argument of periastron
+tuwe,float,,stat.error,Transit unit-weight error
+velocity_scan_angle_sine1_error,float,km.s**-1,stat.fit.param,Standard error of fitted sine value of the RV scan angle model
+f_statistics,float,,stat.value,An F-statistic between the solution chi-square and the variance of Vrads
+mass_ratio_error,float,,stat.error,Standard error of Mass ratio
+eccentricity_error,float,,stat.error;src.orbital.eccentricity,Standard error of eccentricity
+flags,long,,meta.code.qual,Quality flag for the achieved NSS solution
+g_rank,float,,stat.fit.param,Rank of the G-band solution
+phot_g_n_obs,int,,meta.number,Total number of G photometry measurements considered
+fill_factor_primary,double,,src.morph.param,Fill factor of primary
+conf_spectro_period,float,,stat.probability,The probability of the period for not being due to (gaussian white) noise.
+arg_periastron,double,deg,src.orbital.periastron,Argument of periastron
+ecosw_error,float,,stat.error;src.orbital.eccentricity,Standard error on ecosw
+pos_ascending_node_error,float,deg,stat.error;src.orbital.node,Standard error of the ascending node
+r_sphere_sum,double,,phys.size.radius,Sum of the radii of sphere having the same volume as the primary and secondary (in units of the semi-major axis
+obj_func_value,float,,stat.fit.param,value of the objective function at the solution
+temperature_ratio_definition,short,,meta.number,Code defining which fitting scenario did apply to the effective temperature
+sb2_orth_corr_coeff,float,,stat.correlation,The orthogonal correlation coefficient V2 vs V1
+period,double,d,time.period,Orbital Period
+center_of_mass_velocity_error,float,km.s**-1,stat.error;spect.dopplerVeloc.opt,Standard error of the velocity of the centre of mass
+fill_factor_secondary,double,,src.morph.param,Fill factor of secondary
+b_thiele_innes_error,float,mas,stat.error;phys.angSize,Standard error of Thiele-Innes element B
+tuwe_uncertainty_rescaled,boolean,,meta.code.status,Have the transit-binned uncertainties been multiplied by the TUWE?
+semi_major_axis_error,float,mas,stat.error;phys.angSize.smajAxis,Standard error of Angular semi-major axis of the photocentre or of the variable component
+velocity_scan_angle_sine2_error,float,km.s**-1,stat.fit.param,Standard error of fitted sine value of the RV double scan angle model
+ref_flux_g,float,k'electron'.s**-1,phot.flux;em.opt,Reference flux in the G band
+rv_n_obs_secondary,int,,meta.number,Total number of radial velocities considered for the secondary in the case of SB2
+f_thiele_innes_error,float,mas,stat.error;phys.angSize,Standard error of Thiele-Innes element F
+n_edge_observations,int,,meta.number,The number of observations at the edge
+rp_rank,float,,stat.fit.param,Rank of the RP-band solution
+astrometric_jitter_error,float,mas,stat.fit.param,Astrometric jitter standard error
+a_thiele_innes_error,float,mas,stat.error;phys.angSize,Standard error of Thiele-Innes element A
+bit_index,long,,meta.code.status,boolean mask for the fields in the correlation matrix
+bootstrap_probability,float,,stat.probability,Probability of the period being robust to a bootstrap procedure
+eclipse_duration_primary,double,d,time.duration,Duration of primary eclipse assuming spherical components
+eclipse_duration_secondary,double,d,time.duration,Duration of secondary eclipse assuming spherical components
+ecosw,double,,src.orbital.eccentricity,Eccentricity times the cosinus of the argument of periastron
+esinw_error,float,,stat.error;src.orbital.eccentricity,Standard error on esinw
+fill_factor_secondary_error,float,,stat.error,Standard error of Fill factor of secondary
+flux_factor_cms_vim_error,float,,stat.error;phot.flux,Standard error of reference flux factor
+g_luminosity_ratio,float,,phys.luminosity;arith.ratio,Ratio of the G-band luminosity of the secondary over the primary
+g_thiele_innes_error,float,mas,stat.error;phys.angSize,Standard error of Thiele-Innes element G
+largest_gap_in_phase,double,,time.phase,The width of the largest gap in the phase
+n_sucessive_empty_bins,int,,meta.number,The number of empty bins when splitting RV into bins
+period_error,float,d,stat.error;time.period,Standard error of Orbital Period
+r_l1_point_sum,double,,phys.size.radius,L1-pointing radii of primary and secondary (in units of the semi-major axis)
+r_pole_sum,double,,phys.size.radius,Sum of the polar radii of primary and secondary (in units of the semi-major axis)
+rv_n_good_obs_secondary,int,,meta.number,Total number of radial velocities actually used for the secondary in the case of SB2
+rv_n_obs_primary,int,,meta.number,Total number of radial velocities considered for the primary
+rv_used,short,,meta.code.status,Availability and use of radial velocity
+semi_amplitude_secondary_error,float,km.s**-1,stat.error;spect.dopplerVeloc.opt,Standard error of The semiamplitude of the radial velocity curve for second component
+significance,float,,stat.fit.param,The significance of the solution (i.e. how worth keeping a model is)
+temperature_ratio,double,,phys.temperature;arith.ratio,Ratio of the effective temperatures
+temperature_ratio_error,float,,stat.error;phys.temperature,Standard error of the ratio of the effective temperatures
+temperature_secondary_error,float,K,stat.error;phys.temperature.effective,Standard error of effective temperature of secondary
+t_periastron_error,float,d,stat.error;time.epoch,Standard error of Periastron epoch
+velocity_scan_angle_cosine1,double,km.s**-1,stat.fit.param,Fitted cosine value of the radial velocity scan angle model
+velocity_scan_angle_cosine2,double,km.s**-1,stat.fit.param,Fitted cosine value of the radial velocity double scan angle model
+velocity_scan_angle_sine1,double,km.s**-1,stat.fit.param,Fitted sine value of the radial velocity scan angle model
+velocity_scan_angle_sine2,double,km.s**-1,stat.fit.param,Fitted sine value of the radial velocity double scan angle model
+a_thiele_innes,double,mas,phys.angSize,Thiele-Innes element A
+b_thiele_innes,double,mas,phys.angSize,Thiele-Innes element B
+center_of_mass_velocity,double,km.s**-1,spect.dopplerVeloc.opt,The velocity of the centre of mass
+eccentricity,double,,src.orbital.eccentricity,eccentricity
+f_thiele_innes,double,mas,phys.angSize,Thiele-Innes element F
+g_thiele_innes,double,mas,phys.angSize,Thiele-Innes element G
+mass_ratio,double,,phys.mass;arith.ratio,Mass ratio
+parallax,double,mas,pos.parallax.trig,Parallax
+parallax_error,float,mas,stat.error;pos.parallax.trig,Standard error of parallax
+pos_ascending_node,double,deg,pos.posAng;src.orbital.node,Position angle of the ascending node
+semi_amplitude_primary,double,km.s**-1,spect.dopplerVeloc.opt,Semi-amplitude of the radial velocity curve for first component
+semi_amplitude_secondary,double,km.s**-1,spect.dopplerVeloc.opt,The semiamplitude of the radial velocity curve for second component
+semi_major_axis,double,mas,src.orbital;phys.angSize.smajAxis,Angular semi-major axis of the photocentre or of the variable component
+source_id,long,,meta.id;meta.main,Source Identifier
+temperature_primary,double,K,phys.temperature.effective,Effective temperature of primary
+temperature_secondary,double,K,phys.temperature.effective,Effective temperature of secondary
+t_periastron,double,d,time.epoch,Periastron epoch

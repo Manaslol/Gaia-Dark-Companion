@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "darkcomp"
+version = "0.0.1"
+description = "Dark companions in Gaia DR4 astrometric binaries"
+authors = [{ name = "Manas Lokhande" }, { name = "Souhardya Talukdar" }]
+requires-python = ">=3.11"
+# Pinned to the versions installed and tested on 2026-12-10 (spec section 6.1).
+dependencies = [
+  "numpy==2.4.6",
+  "scipy==1.17.1",
+  "pandas==3.1.2",
+  "pyarrow==26.0.1",
+  "astropy==8.0.3",
+  "astroquery==0.4.12",
+  "matplotlib==3.11.2",
+  "emcee==3.1.6",
+  "pyyaml==6.0.4",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==9.2.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+  "network: needs the Gaia archive; skipped in CI (run locally with `pytest -m network`)",
+]

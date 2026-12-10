@@ -1,0 +1,22 @@
+# Data never enters git (spec 6.2); keep the folder skeleton only
+data/raw/*
+data/interim/*
+data/processed/*
+!data/*/.gitkeep
+
+# Credentials must stay outside the repo; guard against accidents
+*.credentials
+credentials*
+.env
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+
+# Notebooks: keep the notebooks, drop checkpoints
+.ipynb_checkpoints/

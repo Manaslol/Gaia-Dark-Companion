@@ -1,0 +1,39 @@
+column_name,datatype,unit,ucd,description
+phot_g_freq_sde,float,,stat.snr,Signal Detection Efficiency (SDE) of the frequency identified by Generalised Least Squares period search on G FoV timeseries
+phot_g_corr_exf,float,,stat.correlation,G-band FoV photometry Spearman correlation with corrected flux excess factor
+astro_scanangle_ampl5,float,mas,stat.fit.param,Amplitude of the K5 component of the K35 scan angle model fit to astrometric along-scan timeseries
+phot_g_scanangle_ampl2,float,mag,stat.fit.param,Amplitude of the K2 component of the K024 scan angle model fit to G-band FoV photometry
+phot_g_scanangle_f2,float,,stat.fit.goodness,F2 of the K024 scan angle model fit to G-band FoV photometry
+astro_scanangle_red_chi2,float,,stat.fit.goodness,"Reduced Chi2 of the K35 scan angle model fit to astrometric along-scan timeseries, used to rescale the covariances"
+astro_scanangle_ampl3,float,mas,stat.fit.param,Amplitude of the K3 component of the K35 scan angle model fit to astrometric along-scan timeseries
+source_id,long,,meta.id;meta.main,Unique source identifier
+astro_scanangle_sig35,float,,stat.snr,Significance of the combined K3 and K5 component of the K35 scan angle model fit to astrometric along-scan timeseries
+astro_circ_scanangle_freq_offset,float,d**-1,stat.value,"Frequency offset of the circular orbit+K35 scan angle model periodogram, with respect to the circular-only model frequency"
+phot_g_freq_ampl,float,,stat.value,Normalised amplitude of the frequency identified by Generalised Least Squares period search on G FoV timeseries
+phot_g_freq_fap,float,,stat.probability,Log10 of the False Alarm Probability (FAP) of the frequency identified by Generalised Least Squares period search on G FoV timeseries
+astro_circ_freq_fap,float,,stat.probability,Log10 of the False Alarm Probability (FAP) of the frequency identified by the circular orbital model periodogram
+astro_scanangle_ampl5_over_error,float,,stat.snr,Amplitude of the K5 component of the K35 scan angle model divided by its error
+astro_scanangle_ampl35_over_error,float,,stat.snr,Combined K3 and K5 component amplitude of the K35 scan angle model divided by its error
+solution_id,long,,meta.version,Solution Identifier
+phot_g_n_obs_common_xp,short,,meta.number,"Number of observations in common between FoV-G, BP and RP bands"
+phot_g_scanangle_ampl24_over_error,float,,stat.snr,Combined K2 and K4 component amplitude of the K024 scan angle model divided by its error
+phot_g_scanangle_sig4,float,,stat.snr,Significance of the K4 component of the K024 scan angle model fit to G-band FoV photometry
+phot_g_scanangle_ampl4,float,mag,stat.fit.param,Amplitude of the K4 component of the K024 scan angle model fit to G-band FoV photometry
+phot_g_scanangle_sig2,float,,stat.snr,Significance of the K2 component of the K024 scan angle model fit to G-band FoV photometry
+astro_circ_freq,float,d**-1,stat.value,Frequency identified by the circular orbital model periodogram on astrometric along-scan timeseries
+astro_circ_scanangle_freq_fap,float,,stat.probability,Log10 of the False Alarm Probability (FAP) of the frequency identified by the circular orbit +K35 scan-angle model periodogram
+astro_n_obs,short,,meta.number,Number of selected astrometric along-scan observations
+astro_scanangle_ampl35,float,mas,stat.fit.param,Combined K3 and K5 component amplitude of the K35 scan angle model fit to astrometric along-scan timeseries
+astro_scanangle_ampl3_over_error,float,,stat.snr,Amplitude of the K3 component of the K35 scan angle model divided by its error
+astro_scanangle_f2,float,,stat.fit.goodness,F2 of the K35 scan angle model fit astrometric along-scan timeseries
+astro_scanangle_sig3,float,,stat.snr,Significance of the K3 component of the K35 scan angle model fit to astrometric along-scan timeseries
+astro_scanangle_sig5,float,,stat.snr,Significance of the K5 component of the K35 scan angle model fit to astrometric along-scan timeseries
+phot_g_corr_ipd,float,,stat.correlation,G-band FoV photometry Spearman correlation with IPD model
+phot_g_freq,float,d**-1,stat.value,Frequency identified by Generalised Least Squares period search on G FoV timeseries
+phot_g_n_obs,short,,meta.number,"Number of selected observations of G FoV transits, used in the photometry frequency fields"
+phot_g_n_obs_excl_epsl,short,,meta.number,Number of G-band FoV photometry observations excluding EPSL
+phot_g_scanangle_ampl24,float,mag,stat.fit.param,Combined K2 and K4 component amplitude of the K024 scan angle model fit to G-band FoV photometry
+phot_g_scanangle_ampl2_over_error,float,,stat.snr,Amplitude of the K2 component of the K024 scan angle model divided by its error
+phot_g_scanangle_ampl4_over_error,float,,stat.snr,Amplitude of the K4 component of the K024 scan angle model divided by its error
+phot_g_scanangle_red_chi2,float,,stat.fit.goodness,"Reduced Chi2 of the K024 scan angle model fit to G-band FoV photometry, used to rescale the covariances"
+phot_g_scanangle_sig24,float,,stat.snr,Significance of the combined K2 and K4 component of the K024 scan angle model fit to G-band FoV photometry

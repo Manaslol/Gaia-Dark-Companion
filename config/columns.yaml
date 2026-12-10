@@ -1,0 +1,164 @@
+# Archive names -> our internal names.
+# Rule (spec section 0.2): archive table/column names appear ONLY here and in src/darkcomp/io/.
+# Every entry below was confirmed on 2026-12-10 against TAP_SCHEMA (docs/schema/columns_*.csv),
+# the raw DataLink files (docs/schema/epoch_files.md) and the DR4 data model (Chapter 25);
+# evidence and conventions are in docs/schema_notes.md. Remaining VERIFY items are conventions
+# that only the Step 4/5 reproduction tests can confirm, not names.
+
+schema: gaiadr4
+
+tables:
+  gaia_source: gaia_source
+  all_source_astrometry: all_source_astrometry
+  nss_two_body_orbit: nss_two_body_orbit
+  nss_masses: nss_masses
+  spurious_signal: spurious_signal
+  optical_pair: optical_pair
+  nss_multiplicity: nss_multiplicity
+  nss_resolved_pair: nss_resolved_pair
+
+datalink:                       # retrieval types (astroquery Gaia.load_data, data_release "Gaia DR4")
+  release: Gaia DR4
+  data_structure: DATAMODEL_STANDARD   # 'INDIVIDUAL' is rejected by the DR4 server
+  epoch_astrometry: EPOCH_ASTROMETRY
+  epoch_flags_nss: EPOCH_FLAGS_NSS
+  rv_epochs: EPOCH_PARAMETERS_RVS_SINGLE
+
+# ---- DataLink EPOCH_ASTROMETRY: one row per FoV transit; per-CCD fields are arrays of 10:
+# ---- index 0 = SM (never used by AGIS), 1..9 = AF1..AF9 (DR4 data model 25.3.1)
+dr4_epoch_astrometry:
+  transit_id: transit_id             # int64, per row
+  time: obs_time_tcb                 # int64[10], ns since J2010.0 TCB (= JD 2455197.5), at Gaia
+  time_bary_corr: obs_time_bary_corr # float per transit, ns, = TCB(barycentric) - TCB(at Gaia); ADD it
+  w: centroid_pos_al                 # float64[10], mas, AL local-plane coordinate from (ra0, dec0)
+  sigma_w: centroid_pos_error_al     # float[10], mas; includes IPD error and AGIS calibration excess
+  psi: scan_pos_angle                # float64[10], deg; sin(psi)=dw/dra*, cos(psi)=dw/ddec (VERIFY sign in Step 4)
+  plx_factor: parallax_factor_al     # float per transit (computed at AF4 time)
+  used_by_agis: used_by_agis_al      # bool[10]
+  excess_noise: agis_source_excess_noise  # mas, one per source; underestimated for bright stars, do not use as floor
+  g_mag: g_mag                       # per transit
+  ra0: ra0                           # VOTable PARAM (not a column), deg
+  dec0: dec0                         # VOTable PARAM (not a column), deg
+
+# ---- DataLink EPOCH_FLAGS_NSS: one row per (solution_type, transit)
+dr4_epoch_flags_nss:
+  transit_id: transit_id
+  solution_type: solution_type
+  al_used: al_used                   # bool: transit used in the NSS fit
+  al_ccd_used: al_ccd_used           # bool[10] (or empty): CCD used to form the transit average
+
+dr4_nss_two_body_orbit:
+  source_id: source_id
+  solution_id: solution_id
+  solution_type: solution_type       # DR3 called this nss_solution_type
+  period: period                     # d
+  period_error: period_error
+  eccentricity: eccentricity
+  eccentricity_error: eccentricity_error
+  t_periastron: t_periastron         # d relative to gaia_source.ref_epoch (J2017.5), in [-P/2, +P/2]
+  t_periastron_error: t_periastron_error
+  a_ti: a_thiele_innes               # mas
+  b_ti: b_thiele_innes
+  f_ti: f_thiele_innes
+  g_ti: g_thiele_innes
+  a_ti_error: a_thiele_innes_error
+  b_ti_error: b_thiele_innes_error
+  f_ti_error: f_thiele_innes_error
+  g_ti_error: g_thiele_innes_error
+  a0: semi_major_axis                # mas (new in DR4)
+  a0_error: semi_major_axis_error
+  inclination: inclination           # deg (new in DR4)
+  arg_periastron: arg_periastron     # deg
+  node: pos_ascending_node           # deg
+  parallax: parallax                 # the binary solution's own parallax (spec section 10)
+  parallax_error: parallax_error
+  pmra: pmra
+  pmdec: pmdec
+  ra: ra
+  dec: dec
+  significance: significance
+  gof: gof                           # DR3: goodness_of_fit
+  bic: bic
+  astrometric_jitter: astrometric_jitter   # mas, jitter term of the NSS fit
+  tuwe: tuwe
+  tuwe_rescaled: tuwe_uncertainty_rescaled
+  flags: flags
+  bit_index: bit_index
+  correlations: correlations         # DR3: corr_vec; upper triangle, column-major
+  n_obs_al: astrometric_n_obs_al
+  n_good_obs_al: astrometric_n_good_obs_al
+
+dr4_astrometric_orbit_types:         # solution_type values that carry an astrometric orbit
+  - Orbital
+  - OrbitalPoorlyConstrained
+  - OrbitalAlternative
+  - AstroSpectroSB1
+  - AstroSpectroSB2
+
+dr4_nss_masses:
+  source_id: source_id
+  solution_id: solution_id
+  m1: m1                             # origin given by m1_ref
+  m1_lower: m1_lower                 # 16th percentile
+  m1_upper: m1_upper                 # 84th percentile
+  m1_ref: m1_ref
+  m2: m2
+  m2_lower: m2_lower
+  m2_upper: m2_upper
+  fluxratio: fluxratio
+  fluxratio_lower: fluxratio_lower
+  fluxratio_upper: fluxratio_upper
+  combination_method: combination_method
+  flag: flag                         # letters M, G, S, P, A (see schema_notes.md)
+
+dr4_gaia_source:
+  source_id: source_id
+  g: phot_g_mean_mag
+  bp_rp: bp_rp
+  parallax: parallax
+  parallax_error: parallax_error
+  ruwe: ruwe                         # NULL when astrometry_origin is an NSS table
+  astrometry_origin: astrometry_origin
+  astrometric_params: astrometric_params   # bitmask, not a count (95 = standard, 2079 = orbit)
+  ra: ra
+  dec: dec
+  random_index: random_index
+  ref_epoch: ref_epoch
+
+dr4_spurious_signal:                 # Gaia's own scan-angle diagnostics (input to P(real))
+  source_id: source_id
+  k35_ampl: astro_scanangle_ampl35   # mas
+  k35_ampl_over_error: astro_scanangle_ampl35_over_error
+  k35_sig: astro_scanangle_sig35
+  k35_red_chi2: astro_scanangle_red_chi2
+  circ_freq: astro_circ_freq         # d^-1
+  circ_freq_fap: astro_circ_freq_fap # log10
+  circ_k35_freq_offset: astro_circ_scanangle_freq_offset
+  circ_k35_freq_fap: astro_circ_scanangle_freq_fap
+  n_obs: astro_n_obs
+
+dr4_optical_pair:
+  source_id: source_id
+  source_id_secondary: source_id_secondary
+  separation: separation             # mas
+
+# ---- DR3, for the Step 3 warm-up (names checked against gaiadr3 TAP_SCHEMA on 2026-12-10)
+dr3_nss_two_body_orbit:
+  source_id: source_id
+  solution_type: nss_solution_type
+  period: period
+  period_error: period_error
+  eccentricity: eccentricity
+  eccentricity_error: eccentricity_error
+  t_periastron: t_periastron         # d relative to J2016.0
+  a_ti: a_thiele_innes
+  b_ti: b_thiele_innes
+  f_ti: f_thiele_innes
+  g_ti: g_thiele_innes
+  parallax: parallax
+  parallax_error: parallax_error
+  significance: significance
+  gof: goodness_of_fit
+  flags: flags
+  bit_index: bit_index
+  correlations: corr_vec

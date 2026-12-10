@@ -1,0 +1,6 @@
+column_name,datatype,unit,ucd,description
+solution_id,long,,meta.version,Solution Identifier
+separation,double,mas,pos.angDistance,Angular separation
+source_id_secondary,long,,meta.id;meta.main,Source Identifier for the secondary source
+acceleration_flag,short,,meta.code.qual,Flag indicative of acceleration solution in the pair
+source_id,long,,meta.id;meta.main,Source Identifier for the primary source

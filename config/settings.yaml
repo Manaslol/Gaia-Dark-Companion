@@ -1,0 +1,65 @@
+# Every threshold, default and seed lives here, with a comment saying where it came from
+# (PROJECT_SPEC.md section 7, project document section 14.6).
+
+paths: {raw: data/raw, interim: data/interim, processed: data/processed}
+
+seed: 20261210            # spec section 7; all RNGs: np.random.default_rng(seed)
+
+archive:
+  tap_url: https://gea.esac.esa.int/tap-server/tap   # project doc section 9.1
+  schema: gaiadr4            # confirmed 2026-12-10 (docs/schema/schemas.csv)
+  dr3_schema: gaiadr3        # used by the Step 3 warm-up
+  datalink_batch: 500        # below the logged-in limit (~5,000, untested); anonymous limit ~50 (untested)
+  # Credentials are read from outside the repo, never from this file:
+  #   1. env vars GAIA_USER and GAIA_PASSWORD, or
+  #   2. a two-line file (user, password) at the path below.
+  credentials_file: ~/.gaia/credentials
+
+time:
+  jd_ref_tcb: 2457936.875    # J2017.5 = J2000 + 17.5 * 365.25 d (spec section 4)
+  jd_zero_obs_time: 2455197.5  # J2010.0 TCB, zero point of obs_time_tcb (DR4 data model 25.3.1)
+
+epoch:
+  mode: transit              # ccd | transit (spec section 7)
+  keep_used_by_agis_only: true   # DR4 overview arXiv:2612.02792 section 4.5
+
+orbit_search:
+  p_min_days: 30
+  p_max_factor_baseline: 2.0
+  oversample: 5
+  e_grid: [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 0.95]
+  n_tp_phase: 16
+  n_keep_minima: 5
+
+mcmc: {n_walkers: 32, n_steps: 5000, burn: 1000, thin: 10}
+
+sample_cuts:                  # first pass, revised from simulations (project doc 14.5 Step 6)
+  g_max: 15.0
+  p_min_days: 50
+  p_max_days: 2000
+  m2_min_msun: 1.0            # below the 1.25 target on purpose: keeps borderline systems and a control group
+
+classes:
+  boundary_wd_ns: 1.4
+  mass_pdfs: TODO            # literature choices, cite sources here (Step 12)
+
+step1:
+  # Five test sources for the schema check (spec Step 1). Humans may swap any of them.
+  test_sources:
+    gaia_bh3: 4318465066420528000      # same id in DR4 gaia_source; listed in bh_two_body_orbit (checked 2026-12-10)
+    single_star: 743785432546169088    # G=11.40, RUWE=0.990, astrometry_origin=all_source_astrometry, cone (150,30) r=0.5 deg
+    # Orbits: solution_type='Orbital', 10<G<13, 100<P<1000 d, gof<3, top 25 by significance,
+    # then three chosen to spread eccentricity (decisions_log 2026-12-10).
+    orbit_1: 1006730820831295616       # P=495.7 d, e=0.12, G=12.0, sig=1260
+    orbit_2: 6776475124752241920       # P=883.0 d, e=0.29, G=12.1, sig=698
+    orbit_3: 5393768368684712576       # P=654.1 d, e=0.35, G=10.1, sig=665
+  tables_to_document:        # union of spec Step 1 and project doc 14.5 Step 1
+    - gaia_source
+    - all_source_astrometry
+    - nss_two_body_orbit
+    - nss_masses
+    - spurious_signal
+    - nss_epoch_flags
+    - optical_pair
+    - nss_multiplicity
+    - nss_resolved_pair

@@ -1,0 +1,13 @@
+schema_name,description
+external,TAP Schema for external catalogues
+gaiadr1,Gaia Data Release 1
+gaiadr2,Gaia Data Release 2
+gaiadr3,Gaia Data Release 3
+gaiadr4,
+gaiaedr3,Gaia Early Data Release 3
+gaiafpr,Gaia Focused Product Release
+job_upload,
+public,
+tap_config,
+tap_schema,
+tap_upload,
