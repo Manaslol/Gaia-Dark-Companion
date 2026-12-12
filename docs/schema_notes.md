@@ -127,4 +127,4 @@ Not checked yet (needed in Step 11).
 | Sign and orientation of ψ and w | Step 4: 100 single stars reproduce the catalogue |
 | Our Thiele–Innes convention matches Gaia's | Step 5: reproduce 50 DR4 orbits |
 | `ref_epoch` = 2017.5 for every row | One query in Step 6 |
-| `correlations` parameter order for each solution_type | Step 3 (DR3) and Step 6 (DR4), from data model 25.10.12 |
+| `correlations` parameter order for each solution_type | DR3 done in Step 3 (columns.yaml `dr3_corr_order`, confirmed on real rows; see docs/step3_dr3_warmup.md). DR4: Step 6, same NaN-pattern test |

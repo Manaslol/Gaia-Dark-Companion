@@ -143,22 +143,65 @@ dr4_optical_pair:
   separation: separation             # mas
 
 # ---- DR3, for the Step 3 warm-up (names checked against gaiadr3 TAP_SCHEMA on 2026-12-10)
-dr3_nss_two_body_orbit:
+dr3_nss_two_body_orbit:              # DR3 data model 20.6.1 (read 2026-12-12)
   source_id: source_id
   solution_type: nss_solution_type
-  period: period
+  ra: ra
+  dec: dec
+  parallax: parallax
+  parallax_error: parallax_error
+  pmra: pmra
+  pmdec: pmdec
+  a_ti: a_thiele_innes                # mas
+  a_ti_error: a_thiele_innes_error
+  b_ti: b_thiele_innes
+  b_ti_error: b_thiele_innes_error
+  f_ti: f_thiele_innes
+  f_ti_error: f_thiele_innes_error
+  g_ti: g_thiele_innes
+  g_ti_error: g_thiele_innes_error
+  period: period                      # d
   period_error: period_error
   eccentricity: eccentricity
   eccentricity_error: eccentricity_error
-  t_periastron: t_periastron         # d relative to J2016.0
-  a_ti: a_thiele_innes
-  b_ti: b_thiele_innes
-  f_ti: f_thiele_innes
-  g_ti: g_thiele_innes
-  parallax: parallax
-  parallax_error: parallax_error
+  t_periastron: t_periastron          # d relative to gaia_source.ref_epoch (J2016.0), in [-P/2, P/2]
+  t_periastron_error: t_periastron_error
   significance: significance
   gof: goodness_of_fit
+  obj_func: obj_func
   flags: flags
   bit_index: bit_index
-  correlations: corr_vec
+  correlations: corr_vec              # float[231], upper triangle, column-major, order = dr3_corr_order
+
+dr3_gaia_source:
+  source_id: source_id
+  g: phot_g_mean_mag
+  bp_rp: bp_rp
+
+dr3_astrometric_orbit_types:         # nss_solution_type values with an astrometric orbit (data model 20.6.1)
+  - Orbital
+  - OrbitalAlternative
+  - OrbitalAlternativeValidated
+  - OrbitalTargetedSearch
+  - OrbitalTargetedSearchValidated
+  - AstroSpectroSB1
+
+# Parameter order of the corr_vec matrix, one list per solution type. bit_index has a leading 1
+# followed by one bit per parameter, first parameter = most significant (8191 = all 12 Orbital
+# parameters; 8179: g_thiele_innes, eccentricity not fitted; 65435: g, c, eccentricity not fitted).
+# Orbital / AstroSpectroSB1: confirmed on real rows (NaN pattern = unset bits = NULL errors).
+# OrbitalAlternative* / OrbitalTargetedSearch*: period BEFORE eccentricity, as the data model lists them,
+# although bit_index is the same 8191. Confirmed statistically in Step 3: eccentricity is nearly
+# degenerate with the position offset (X = cos E - e), and the slot with |corr| ~ 0.7 to ra/dec is slot 9
+# for Orbital but slot 10 for all four alternative types (docs/step3/corr_order_check.csv).
+dr3_corr_order:
+  Orbital: [ra, dec, parallax, pmra, pmdec, a_thiele_innes, b_thiele_innes, f_thiele_innes,
+            g_thiele_innes, eccentricity, period, t_periastron]
+  OrbitalAlternative: &alt_order [ra, dec, parallax, pmra, pmdec, a_thiele_innes, b_thiele_innes, f_thiele_innes,
+                                  g_thiele_innes, period, eccentricity, t_periastron]
+  OrbitalAlternativeValidated: *alt_order
+  OrbitalTargetedSearch: *alt_order
+  OrbitalTargetedSearchValidated: *alt_order
+  AstroSpectroSB1: [ra, dec, parallax, pmra, pmdec, a_thiele_innes, b_thiele_innes, f_thiele_innes,
+                    g_thiele_innes, c_thiele_innes, h_thiele_innes, center_of_mass_velocity, eccentricity,
+                    period, t_periastron]

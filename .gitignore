@@ -3,6 +3,8 @@ data/raw/*
 data/interim/*
 data/processed/*
 !data/*/.gitkeep
+# Hand-transcribed literature inputs are versioned (not derived data)
+!data/interim/elbadry2024.csv
 
 # Credentials must stay outside the repo; guard against accidents
 *.credentials

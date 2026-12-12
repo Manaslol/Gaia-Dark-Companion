@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import os
 import shutil
+import time
 from pathlib import Path
 
 import pandas as pd
@@ -43,11 +44,31 @@ def login(settings: dict) -> bool:
     return False
 
 
+def _is_transient(exc: Exception) -> bool:
+    """Server busy (503) or a dropped connection: worth retrying. Timeouts and bad ADQL are not."""
+    import requests
+
+    if isinstance(exc, (requests.exceptions.ConnectionError, ConnectionError)):
+        return True
+    return isinstance(exc, requests.exceptions.HTTPError) and "503" in str(exc)
+
+
 def run_query(settings: dict, adql: str, use_async: bool = True) -> pd.DataFrame:
-    """Run an ADQL query and return a DataFrame. Async by default (large tables, spec 9.5)."""
+    """Run an ADQL query and return a DataFrame. Async by default (large tables, spec 9.5).
+
+    Retries transient failures (settings archive.query_retries, waits doubling from
+    archive.retry_wait_s seconds)."""
     gaia = get_gaia(settings)
-    job = gaia.launch_job_async(adql) if use_async else gaia.launch_job(adql)
-    return job.get_results().to_pandas()
+    retries = settings["archive"]["query_retries"]
+    wait = settings["archive"]["retry_wait_s"]
+    for attempt in range(retries + 1):
+        try:
+            job = gaia.launch_job_async(adql) if use_async else gaia.launch_job(adql)
+            return job.get_results().to_pandas()
+        except Exception as exc:  # noqa: BLE001 - re-raised unless transient
+            if attempt == retries or not _is_transient(exc):
+                raise
+            time.sleep(wait * 2**attempt)
 
 
 def list_schemas(settings: dict) -> pd.DataFrame:

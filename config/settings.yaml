@@ -9,6 +9,9 @@ archive:
   tap_url: https://gea.esac.esa.int/tap-server/tap   # project doc section 9.1
   schema: gaiadr4            # confirmed 2026-12-10 (docs/schema/schemas.csv)
   dr3_schema: gaiadr3        # used by the Step 3 warm-up
+  query_retries: 4          # retry on 503 "server overloaded" / dropped connections (seen 2026-12-12)
+  retry_wait_s: 30          # first wait; doubles each retry
+  anon_max_exec_s: 60       # anonymous async jobs abort after 60 s execution (job error message, 2026-12-12)
   datalink_batch: 500        # below the logged-in limit (~5,000, untested); anonymous limit ~50 (untested)
   # Credentials are read from outside the repo, never from this file:
   #   1. env vars GAIA_USER and GAIA_PASSWORD, or
@@ -63,3 +66,12 @@ step1:
     - optical_pair
     - nss_multiplicity
     - nss_resolved_pair
+
+step3:
+  # DR3 warm-up (spec Step 3)
+  g_max: 15.0                # spec Step 3: G < 15
+  n_sky_chunks: 64           # source_id ranges; 1/32 of the sky took ~33 s, the anonymous limit is 60 s
+  n_samples: 20000           # Monte Carlo draws per source for the M2 posterior
+  # El-Badry et al. 2024 (arXiv:2405.00089v2), Table 4 (joint Gaia+RV fits), transcribed 2026-12-12.
+  # The paper does not tabulate Gaia-only M2; see docs/step3_dr3_warmup.md.
+  candidates_csv: data/interim/elbadry2024.csv
