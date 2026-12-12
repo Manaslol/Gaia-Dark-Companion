@@ -29,6 +29,7 @@ where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]  # lets tests import shared helpers as tests.conftest
 markers = [
   "network: needs the Gaia archive; skipped in CI (run locally with `pytest -m network`)",
 ]

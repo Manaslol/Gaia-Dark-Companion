@@ -24,3 +24,14 @@ def test_columns_load():
 def test_j2017_5_value():
     # spec section 4: J2017.5 = JD 2457936.875
     assert constants.JD_J2017_5 == 2457936.875
+
+
+def test_ci_workflow_is_valid_yaml():
+    # regression: an unquoted ': ' in a step name made GitHub reject the workflow (run 48963529771)
+    import yaml
+
+    from darkcomp.config import REPO_ROOT
+
+    wf = yaml.safe_load((REPO_ROOT / ".github" / "workflows" / "tests.yml").read_text(encoding="utf-8"))
+    steps = wf["jobs"]["pytest"]["steps"]
+    assert any("pytest" in s.get("run", "") for s in steps)

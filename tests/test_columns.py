@@ -30,11 +30,17 @@ def test_no_unresolved_column_names():
     assert not bad, f"unresolved column names: {bad}"
 
 
+# Field names fixed by the EpochData / FitResult contract (spec section 6.3) that happen to
+# equal archive column names. They are the package's own names, not archive lookups.
+CONTRACT_FIELDS = {"source_id", "transit_id"}
+
+
 def test_archive_names_only_in_io():
     """Archive-specific column names must not appear in library code outside io/."""
     cols = load_columns()
     names = {v for sec in ("dr4_epoch_astrometry", "dr4_nss_two_body_orbit") for v in cols[sec].values()
              if isinstance(v, str) and "_" in v}  # skip short generic words like 'ra', 'period'
+    names -= CONTRACT_FIELDS
     src = REPO_ROOT / "src" / "darkcomp"
     offenders = []
     for py in src.rglob("*.py"):
